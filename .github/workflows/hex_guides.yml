@@ -1,0 +1,29 @@
+name: Publish Hex Guides
+
+on:
+  push:
+    branches: [ 'main' ]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  publish_hex_context:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+    - name: Upload guide files
+      uses: hex-inc/action-context-toolkit@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        config_file: hex_context.config.json
+        token: ${{ secrets.HEX_API_TOKEN }} # Create a workspace token with the Guides write scope and set this in your repository settings
+        # optional configuration
+        publish_guides: true # publish guides automatically (default true)
+        delete_untracked_guides: true # removes guides from hex that were also deleted in your repository (default true)
+        hex_url: https://staging-1.hex.tech # by default, is https://app.hex.tech - change if you have a single tenant hosted stack
+        comment_on_pr: true # comment on the pull request with the hex context

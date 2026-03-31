@@ -1,0 +1,10 @@
+{
+  "guides": [
+    {
+      "pattern": "guides/*.md",
+      "transform": {
+        "stripFolders": true
+      }
+    }
+  ]
+}
